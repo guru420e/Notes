@@ -27,7 +27,7 @@ export function NoteForm({ onSubmit, onAddTag, availTags }: NoteProps) {
     e.preventDefault();
     onSubmit({
       title: titleRef.current!.value,
-      marddown: markupRef.current!.value,
+      markdown: markupRef.current!.value,
       tags: currTags,
     });
 

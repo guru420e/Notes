@@ -10,12 +10,12 @@ import { useLocalStorage } from "./hooks/useLocalStorage";
 import { useMemo } from "react";
 
 export type Note = {
-  id: number;
+  id: string;
 } & NoteData;
 
 export type NoteData = {
   title: string;
-  marddown: string;
+  markdown: string;
   tags: Tag[];
 };
 
@@ -49,7 +49,7 @@ function App() {
     const rawNote : RawNote = {
       id : uuidv4(),
       title : note.title,
-      markdown : note.marddown,
+      markdown : note.markdown,
       tagIds : tags.map(tg=>tg.id)
     }
     
@@ -64,7 +64,7 @@ function App() {
   return (
     <Container className="my-4">
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home notes = {notesWithTags} />} />
         <Route path="/new" element={<AddNote onSubmit={onCreateNote} onAddTag={addTag}  availTags={ tags} />} />
         <Route path="/:id">
           <Route index element={<h1>Show</h1>} />
