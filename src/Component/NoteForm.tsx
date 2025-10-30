@@ -32,7 +32,6 @@ export function NoteForm({ onSubmit, onAddTag, availTags }: NoteProps) {
     });
 
     navigate("/");
-
   }
 
   function handleTags(tags: MultiValue<Option>) {
@@ -73,7 +72,7 @@ export function NoteForm({ onSubmit, onAddTag, availTags }: NoteProps) {
                   options={availTags.map((tag) => {
                     return {
                       label: tag.label,
-                      value: tag.id
+                      value: tag.id,
                     };
                   })}
                   onChange={handleTags}

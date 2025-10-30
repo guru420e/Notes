@@ -11,7 +11,6 @@ export function AddNote({onSubmit , onAddTag , availTags} : NewNotePorps) {
     <>
       <h1>Add a new Note</h1>
       <NoteForm onSubmit={onSubmit} onAddTag={onAddTag} availTags={ availTags} />
-      
     </>
   );
 }
